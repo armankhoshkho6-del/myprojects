@@ -5,7 +5,7 @@ description = ""
 readme = "README.md"
 requires-python = ">=3.10"
 authors = [
-    { name = "arman khoshkhoo", email = "armankhoshkho6@gmail.com" }
+    { name = "Arman khoshkhoo", email = "armankhoshkho6@gmail.com" }
 ]
 dependencies = [
     "flet>=1.1.3"
