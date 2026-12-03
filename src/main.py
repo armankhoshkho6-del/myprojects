@@ -19,7 +19,17 @@ def main(page:ft.page):
                        
                        expand=True,
                        height=page.height
-                   )
+                   ),
+                   ft.Container(
+                    bgcolor="#EC0909",
+                    width=220,
+                    height=page.height
+                   ),
+                    ft.Container(
+                    bgcolor="#EC0909",
+                    width=220,
+                    height=page.height
+                    )
                ]
            )
         )
