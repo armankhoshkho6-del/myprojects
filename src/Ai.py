@@ -1,48 +1,48 @@
-import asyncio
 import flet as ft
 
-async def main(page: ft.Page):
-    # ۱. لیست تصاویر (می‌توانند URL یا مسیر فایل محلی باشند)
-    images = [
-        "https://picsum.photos/id/1015/600/400",
-        "https://picsum.photos/id/1016/600/400",
-        "https://picsum.photos/id/1018/600/400",
+def main(page: ft.Page):
+    # ساخت یک Row اسکرول‌پذیر با ۲۰ آیتم
+    items = [
+        ft.Container(
+            content=ft.Text(f"آیتم {i}", size=20),
+            width=120,
+            height=80,
+            bgcolor=ft.Colors.AMBER_100,
+            alignment=ft.Alignment.CENTER,
+            border_radius=8,
+        )
+        for i in range(1, 21)
     ]
 
-    # ۲. ساخت AnimatedSwitcher با تصویر اول
-    switcher = ft.AnimatedSwitcher(
-        content=ft.Image(src=images[0], width=600, height=400, fit=ft.ImageFit.COVER),
-        transition=ft.AnimatedSwitcherTransition.FADE,  # نوع انیمیشن (FADE, SCALE, ROTATION)
-        duration=800,        # مدت انیمیشن ورود (میلی‌ثانیه)
-        reverse_duration=400 # مدت انیمیشن خروج
+    scroll_row = ft.Row(
+        controls=items,
+        spacing=10,
+        scroll=ft.ScrollMode.AUTO,   # فعال‌سازی اسکرول افقی
+        auto_scroll=False,           # برای اینکه scroll_to کار کند
+        expand=True,                 # پر کردن فضای میانی
     )
 
-    # ۳. قرار دادن Switcher داخل Container (برای کنترل ظاهر مثل گوشه‌های گرد)
-    image_container = ft.Container(
-        content=switcher,
-        width=600,
-        height=400,
-        border_radius=15,
-        clip_behavior=ft.ClipBehavior.HARD_EDGE,  # جلوگیری از بیرون‌زدگی تصویر
+    def scroll_left(e):
+        # delta منفی = حرکت به سمت چپ
+        scroll_row.scroll_to(delta=-200, duration=300)
+
+    def scroll_right(e):
+        # delta مثبت = حرکت به سمت راست
+        scroll_row.scroll_to(delta=200, duration=300)
+
+    # چیدمان اصلی: [دکمه چپ] [ردیف آیتم‌ها] [دکمه راست]
+    main_row = ft.Row(
+        controls=[
+            ft.IconButton(icon=ft.Icons.ARROW_LEFT, on_click=scroll_left),
+            scroll_row,
+            ft.IconButton(icon=ft.Icons.ARROW_RIGHT, on_click=scroll_right),
+        ],
+        spacing=10,
+        vertical_alignment=ft.CrossAxisAlignment.CENTER,
+        expand=True,
     )
 
-    page.add(image_container)
+    page.add(main_row)
 
-    # ۴. تابع حلقه بی‌پایان برای تغییر خودکار تصاویر
-    async def auto_cycle():
-        index = 0
-        while True:
-            await asyncio.sleep(3)  # هر ۳ ثانیه یک‌بار
-            index = (index + 1) % len(images)
-            switcher.content = ft.Image(
-                src=images[index],
-                width=600,
-                height=400,
-                fit=ft.ImageFit.COVER,
-            )
-            switcher.update()  # اعمال تغییر روی صفحه
-
-    # ۵. اجرای تسک پس‌زمینه
-    page.run_task(auto_cycle)
-
-ft.app(target=main)
+if __name__=="__main__":
+    ft.run(main)
